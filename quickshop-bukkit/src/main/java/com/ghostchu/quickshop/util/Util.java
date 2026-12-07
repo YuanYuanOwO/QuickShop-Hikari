@@ -989,7 +989,7 @@ public class Util {
 
       final Component component = Component.translatable("jukebox_song.minecraft." + itemStack.getType().name().toLowerCase(Locale.ROOT).replace("music_disc_", ""));
       final String[] asText = PlainTextComponentSerializer.plainText().serialize(component).split("-");
-      final String songName = (asText.length > 1)? asText[1] : asText[0];
+      final String songName = ((asText.length > 1)? asText[1] : asText[0]).trim();
 
       return Component.text(songName).append(Component.text(" ")).append(plugin.platform().getTranslation(itemStack));
     }
